@@ -1,0 +1,17 @@
+module
+
+public import CriticalCollapse.Proofs.RrChainD.ContinuationAll
+public import CriticalCollapse.Proofs.RrChainD.PowerIntegrals
+public import CriticalCollapse.Proofs.RrChainD.LapseWeights
+public import CriticalCollapse.Proofs.RrChainD.WeightedCompact
+public import CriticalCollapse.Proofs.RrChainD.ScalarKernel
+public import CriticalCollapse.Proofs.RrChainD.KernelWeights
+public import CriticalCollapse.Proofs.RrChainD.KernelContraction
+public import CriticalCollapse.Proofs.RrChainD.ScalarFreeData
+public import CriticalCollapse.Proofs.RrChainD.ScalarWeighted
+public import CriticalCollapse.Proofs.RrChainD.CompanionWeighted
+public import CriticalCollapse.Proofs.RrChainD.RadiusThirdWeights
+public import CriticalCollapse.Proofs.RrChainD.SecondLapseWeights
+public import CriticalCollapse.Proofs.RrChainD.SecondLapseAlgebra
+public import CriticalCollapse.Proofs.RrChainD.SecondLapseBound
+public import CriticalCollapse.Proofs.RrChainD.ScalarRows

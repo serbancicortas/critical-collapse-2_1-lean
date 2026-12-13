@@ -1,0 +1,12 @@
+module
+
+public import CriticalCollapse.Proofs.CondP_region_ii_epsilon_part_2_proposition.Main
+public import CriticalCollapse.Proofs.FrontierSEG5.Main
+public import CriticalCollapse.Proofs.FrontierSEG6.Main
+
+namespace CriticalCollapse.FrontierSEG7
+
+/-- Proposition 6.5 at the corrected, frozen full-cone statement. -/
+public theorem regionIIEpsilonPart2Proposition_frozen_proof : type_of% (Cond.P_region_ii_epsilon_part_2_proposition_of_skel FrontierSEG5.regionIIEpsilonPart2Proposition_bondiDifferencesC0Minus FrontierSEG5.regionIIEpsilonPart2Proposition_bondiDifferencesStrip FrontierSEG6.regionIIEpsilonPart2Proposition_cInConvergence) := Cond.P_region_ii_epsilon_part_2_proposition_of_skel FrontierSEG5.regionIIEpsilonPart2Proposition_bondiDifferencesC0Minus FrontierSEG5.regionIIEpsilonPart2Proposition_bondiDifferencesStrip FrontierSEG6.regionIIEpsilonPart2Proposition_cInConvergence
+
+end CriticalCollapse.FrontierSEG7

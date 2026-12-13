@@ -1,0 +1,5 @@
+Critical collapse in (2+1) dimensions: Lean 4 formalization
+Copyright 2026 Serban Cicortas and Igor Rodnianski
+
+scripts/check_frozen_statements.py is adapted from LeanAutoformalizationSkills by Scott Armstrong
+(https://github.com/scottnarmstrong/LeanAutoformalizationSkills), licensed under CC BY 4.0.

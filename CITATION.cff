@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: Please cite the paper and this repository when using this formalization.
+title: Critical collapse in (2+1) dimensions
+type: software
+authors:
+  - given-names: Serban
+    family-names: Cicortas
+  - given-names: Igor
+    family-names: Rodnianski
+license: Apache-2.0
+repository-code: https://github.com/serbancicortas/critical-collapse-2_1-lean
+preferred-citation:
+  type: unpublished
+  status: preprint
+  title: On critical collapse in the (2+1)-dimensional Einstein-scalar field system
+  authors:
+    - given-names: Serban
+      family-names: Cicortas
+    - given-names: Igor
+      family-names: Rodnianski
+  year: 2026
+  identifiers:
+    - type: other
+      value: "arXiv:2612.15843v1"
+  url: https://arxiv.org/abs/2612.15843v1

@@ -1,0 +1,10 @@
+module
+
+public import CriticalCollapse.Proofs.RrChainD.WeightedAll
+public import CriticalCollapse.Proofs.RrChainD.HigherScalarTransport
+public import CriticalCollapse.Proofs.RrChainD.ScalarHigherJets
+public import CriticalCollapse.Proofs.RrChainD.ScalarSecondWeights
+public import CriticalCollapse.Proofs.RrChainD.ScalarSecondSourceBound
+public import CriticalCollapse.Proofs.RrChainD.ScalarSecondData
+public import CriticalCollapse.Proofs.RrChainD.ScalarSecondBound
+public import CriticalCollapse.Proofs.RrChainD.SupplierObstruction

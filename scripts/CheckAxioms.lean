@@ -1,0 +1,45 @@
+module
+
+import CriticalCollapse.Main.MainTheoremDoubleNullCentre
+import CriticalCollapse.Section2.LocalExistenceAtCenter
+import CriticalCollapse.Section3.GarfinkleBounds
+import CriticalCollapse.Section3.GarfinkleSolves
+import CriticalCollapse.Section3.GarfinkleUnique
+import CriticalCollapse.Section3.RegionIExistence
+import CriticalCollapse.Section4.PhiACharacterization
+import CriticalCollapse.Section4.PhiAEstimates
+import CriticalCollapse.Section4.RegionIIEnergyEstimate
+import CriticalCollapse.Section4.RegionIIExistence
+import CriticalCollapse.Section5.MainPropositionAuxiliaryExteriorRegion
+import CriticalCollapse.Section5.MainPropositionExteriorRegion
+import CriticalCollapse.Section6.BpRoot
+import CriticalCollapse.Section6.ExteriorRegionEpsilonProposition
+import CriticalCollapse.Section6.MainNoncollapsingProposition
+import CriticalCollapse.Section6.RegionIEpsilonProposition
+import CriticalCollapse.Section6.RegionIIEpsilonPart1Proposition
+import CriticalCollapse.Section6.RegionIIEpsilonPart2Proposition
+import CriticalCollapse.WCC2.ClassicalContinuation
+import CriticalCollapse.WCC2.MassGapFiniteCone
+
+set_option format.width 100000
+
+#print axioms CriticalCollapse.massGap_finiteCone
+#print axioms CriticalCollapse.classicalContinuation
+#print axioms CriticalCollapse.mainTheorem_doubleNull_centre
+#print axioms CriticalCollapse.localExistenceAtCenter
+#print axioms CriticalCollapse.garfinkleBounds
+#print axioms CriticalCollapse.garfinkleSolves
+#print axioms CriticalCollapse.regionIExistence
+#print axioms CriticalCollapse.phiACharacterization
+#print axioms CriticalCollapse.phiAEstimates
+#print axioms CriticalCollapse.regionIIEnergyEstimate
+#print axioms CriticalCollapse.regionIIExistence
+#print axioms CriticalCollapse.garfinkleUnique
+#print axioms CriticalCollapse.mainPropositionExteriorRegion
+#print axioms CriticalCollapse.mainPropositionAuxiliaryExteriorRegion
+#print axioms CriticalCollapse.mainNoncollapsingProposition
+#print axioms CriticalCollapse.regionIEpsilonProposition
+#print axioms CriticalCollapse.regionIIEpsilonPart1Proposition
+#print axioms CriticalCollapse.regionIIEpsilonPart2Proposition
+#print axioms CriticalCollapse.exteriorRegionEpsilonProposition
+#print axioms CriticalCollapse.bpRoot

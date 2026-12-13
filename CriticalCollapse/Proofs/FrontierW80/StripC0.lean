@@ -1,0 +1,96 @@
+module
+
+public import CriticalCollapse.Proofs.RrChainB.FirstStripConstructedContract
+public import CriticalCollapse.Proofs.FrontierRR.SecondStrip
+public import CriticalCollapse.Proofs.BdBondi.Identities
+public import CriticalCollapse.Proofs.FrontierNC.Width
+public import CriticalCollapse.Proofs.Abel2.BdMon
+public import CriticalCollapse.Proofs.BdSmall2.BdSmall
+public import CriticalCollapse.Proofs.RrChainC.ComparabilityClosed
+public import CriticalCollapse.Proofs.Prio1.C0
+public import CriticalCollapse.Proofs.FrontierNC.CharacteristicData
+public import CriticalCollapse.Proofs.MiscBGB.S2PrescribedCanonical
+
+@[expose] public section
+namespace CriticalCollapse.FrontierW80
+
+open Set B0 B0x287 BdBondi BdFam BnChainA DoubleNull Elem GammaCe Gcc258 Geom Gt36
+  LocRi191 NCData RrChainA RrChainC RrChainD Rrx294
+open scoped ContDiff
+
+/-- Graph node S2-C0 (BDFAM-CLOSE §2.1). On the prescribed closed second
+strip, the radius is comparable to |u|, its incoming derivative and
+Bondi gamma-bar are bounded, and the outgoing G1 and incoming scalar
+bounds hold. The constants precede the choice of background and epsilon. -/
+theorem s2C0 (n : ℕ) (hn : 4 ≤ n) (Λ : ℝ)
+    (hΛ : Λ < 0) :
+    ∃ U > 0, U ≤ 1 ∧ ∃ e > 0, e ≤ 1/16 ∧ ∃ Cᵣ > (0 : ℝ), ∃ Cᵤ > (0 : ℝ), ∃ Cγ > (0 : ℝ), ∃ Cφ ≥ (1 : ℝ),
+    ∀ uIn ∈ Ico (-U) (0 : ℝ), ∀ V0 ∈ Ioc (0 : ℝ) 1,
+      ∀ (Ωb rb φb : ℝ × ℝ → ℝ),
+      (IsDoubleNullSolution 3 Λ (b0P n uIn V0) Ωb rb φb ∧
+        (∀ k : ℕ,
+          ContDiffOn ℝ k (paperLapse n Ωb) (b0D uIn) ∧
+          ContDiffOn ℝ k (fun p => rb (toUV n p)) (b0D uIn) ∧
+          ContDiffOn ℝ k (fun p => φb (toUV n p)) (b0D uIn)) ∧
+        ∀ u ∈ Ico uIn 0,
+          rb (u,b0VGamma n u) = 0 ∧
+          hawkingMass Λ (b0P n uIn V0) Ωb rb (u,b0VGamma n u) = 0 ∧
+          φb (u,b0VGamma n u) = -b0c n * Real.log (-u) ∧
+          partialV (b0P n uIn V0) rb (u,b0VGamma n u) /
+            (2*(n : ℝ)*|b0VGamma n u|^(2*(n : ℝ)-1)) = 1/2) →
+      (∀ p ∈ regionExt uIn V0,
+        kappaLN n (b0c n) Λ/4*|p.1|^(b0c n^2+2) ≤ partialV (regionExt uIn V0) rb p ∧
+        0 < kappaLN n (b0c n) Λ/4*|p.1|^(b0c n^2+2)) →
+      ∀ eps : ℝ, 0 < eps → eps ≤ e → eps < eps1 uIn →
+      let c := b0c n
+      let t := uEps eps
+      let v := epsilonSeam c Λ eps
+      let vE := epsilonVSeam n c Λ eps
+      ∃ (D : NonCollapsingInteriorData t eps Λ) (E : NonCollapsingExteriorData D v vE V0),
+      ∃ vStar ∈ Ioo v 0, ∃ O G R P : ℝ → ℝ,
+        O t = 1 ∧
+        (∀ z ∈ Icc (b0VGamma n t) V0, R z = rb (t,z) ∧ P z = (1-eps)*φb (t,z)) ∧
+        (∀ z ∈ Ico (b0VGamma n t) 0, G z =
+          2*(n : ℝ)*|z|^((2*n-1 : ℕ) : ℝ)*O (inverseOutgoingChart n z)) ∧
+        let H := bnc01CommonCoordinate n vStar
+        let X := H V0
+        let F := Function.invFunOn H (Icc (b0VGamma n t) V0)
+        let XL := fun x => (R (F x),Real.log (derivWithin F (Icc t X) x*G (F x)),P (F x))
+        let a := fun u => -((1-eps)*c)*Real.log (-u)
+        ∃ d : BackwardDevelopment 3 Λ (kM uIn t X) (dataM uIn t X) centerLine a
+          (fun p => Real.exp (mixedDatum t a XL p).2.1)
+          (fun p => (mixedDatum t a XL p).1)
+          (fun p => (mixedDatum t a XL p).2.2),
+        let K := fun p : ℝ × ℝ => (p.1,H p.2)
+        let S := strip2 uIn t vE
+        IsMaximalBackwardDevelopment d ∧
+        H vE = v ∧
+        firstStrip c Λ uIn eps ⊆ d.domain ∧
+        IsDoubleNullSolution 3 Λ (firstStrip c Λ uIn eps) d.lapse d.radius d.scalar ∧
+        S ⊆ K ⁻¹' d.domain ∧ S ⊆ E.domainEps ∧
+        (∀ p ∈ S,
+          E.OmegaEpsSq p = d.lapse (K p)*derivWithin H (Icc vE 0) p.2 ∧
+          E.radiusEps p = d.radius (K p) ∧ E.phiEps p = d.scalar (K p)) ∧
+        D.domain = b0D uIn ∧ D.OmegaSq = paperLapse n Ωb ∧
+        D.radius = (fun p => rb (toUV n p)) ∧ D.phi = (fun p => φb (toUV n p)) ∧
+        E.domain = b0P n uIn V0 ∧ E.OmegaSq = Ωb ∧ E.radius = rb ∧ E.phi = φb ∧
+        let a0 := c^2
+        let m := (n : ℝ)
+        let T := |uEps eps|
+        let γ := fun x => E.OmegaSq (uEps eps,x)/partialV E.domain E.radius (uEps eps,x)
+        let w := tildeV eps a0 T γ
+        let wE := w vE
+        let fi := Function.invFunOn w (Icc vE 0)
+        let Dw := strip2 uIn (uEps eps) wE
+        let rw := fun p : ℝ × ℝ => E.radiusEps (p.1,fi p.2)
+        let φw := fun p : ℝ × ℝ => E.phiEps (p.1,fi p.2)
+        ∀ p ∈ Dw,
+          Cᵣ⁻¹ * |p.1| ≤ rw p ∧ rw p ≤ Cᵣ * |p.1| ∧
+          |partialU Dw rw p| ≤ Cᵤ ∧ |bondiGammabar Dw rw p| ≤ Cγ ∧
+          |partialV Dw φw p| ≤ Cφ * (|p.1|^(a0+1)+|p.2|^(m-1)*|p.1|^(-(1:ℝ)/2)) ∧
+          |partialU Dw φw p| ≤ Cφ*|p.1|^(-1:ℝ) := by
+  obtain ⟨U,hU,hU₁,e,he,he₁,C,hC,run⟩ :=
+    MiscBGB.s2C0_on_canonical_background n hn Λ hΛ
+  exact ⟨U,hU,hU₁,e,he,he₁,4,by norm_num,1,one_pos,2,by norm_num,C,hC,run⟩
+
+end CriticalCollapse.FrontierW80
