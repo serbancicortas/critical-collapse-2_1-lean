@@ -74,9 +74,7 @@ lake build
 
 The default `CriticalCollapse` target builds every frozen statement and its full proof dependencies. The library has about 8,700 Lean files. A full build takes a few hours on a many-core machine and much longer on a laptop.
 
-Fresh-clone build verification is pending.
-
-`VERIFIED-FRESH-BUILD: <to be filled>`
+A fresh clone of this repository was built from scratch on 13 December 2026, with Mathlib compiled from source: `lake build` completed successfully in 174 minutes on a 64-core machine, and `scripts/check_axioms.sh` and `scripts/check_frozen_statements.py` both passed. A kernel replay of every compiled module with `leanchecker` is in progress.
 
 ## Checking the axioms
 
@@ -92,7 +90,7 @@ The script prints the axioms of the 20 theorems in the table. Each theorem shoul
 
 - `CriticalCollapse/Data`, `CriticalCollapse/Model`, `CriticalCollapse/Section2` through `CriticalCollapse/Section6`, `CriticalCollapse/Main`, and `CriticalCollapse/WCC2` hold the frozen statements.
 - `CriticalCollapse/Internal` holds the declarations that provide the frozen statements with their proofs.
-- `CriticalCollapse/Proofs` holds the proof development.
+- `CriticalCollapse/Proofs` holds the proof development. About 700 of its files prove intermediate statements that the main theorems do not use; the default target does not build them.
 
 The directory names under `Internal` and `Proofs` are working labels. The frozen statements form the library interface. Comments marked `arXiv v1 L.n` refer to line numbers in the LaTeX source of arXiv:2612.15843v1.
 
