@@ -74,7 +74,9 @@ lake build
 
 The default `CriticalCollapse` target builds every frozen statement and its full proof dependencies. The library has about 8,700 Lean files. A full build takes a few hours on a many-core machine and much longer on a laptop.
 
-A fresh clone of this repository was built from scratch on 13 December 2026, with Mathlib compiled from source: `lake build` completed successfully in 174 minutes on a 64-core machine, and `scripts/check_axioms.sh` and `scripts/check_frozen_statements.py` both passed. A kernel replay of every compiled module with `leanchecker` is in progress.
+A fresh clone of this repository was built from scratch on 13 December 2026, with Mathlib compiled from source: `lake build` completed successfully in 174 minutes on a 64-core machine, and `scripts/check_axioms.sh` and `scripts/check_frozen_statements.py` both passed.
+
+A second fresh clone, at commit `181d5a2`, was verified on 14 December 2026 on NYU's Torch cluster, with Mathlib downloaded by `lake exe cache get`. `lake build`, `scripts/check_axioms.sh` and `scripts/check_frozen_statements.py` all passed. Lean's kernel then re-checked all 7,971 compiled `CriticalCollapse` modules with `leanchecker`, one module per process, and every module passed.
 
 ## Checking the axioms
 
